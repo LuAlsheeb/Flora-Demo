@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora | الرئيسية</title>
+
+    <style>
+        /* Import Google font */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap');
+
+        /* Reset default spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* General page styling */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #FDF9F5;
+            color: #3e2222;
+        }
+
+        /* Main banner */
+        .hero {
+            width: 100%;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            background-image: url("images/flora-banner.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        /* Banner content position */
+        .hero-content {
+            width: 40%;
+            margin-right: auto;
+            margin-left: 8%;
+            text-align: center;
+        }
+
+        /* Flora logo */
+        .hero-logo {
+            font-family: Georgia, serif;
+            font-size: clamp(55px, 8vw, 105px);
+            font-weight: normal;
+            color: #643E46;
+            margin-bottom: 12px;
+        }
+
+        /* Banner subtitle */
+        .hero-subtitle {
+            font-size: clamp(17px, 2.3vw, 29px);
+            color: #643E46;
+            line-height: 1.6;
+        }
+
+        /* Categories section spacing */
+        .categories {
+            padding: 25px 6% 65px;
+        }
+
+        /* Section heading */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Small heading text */
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #B65D72;
+        }
+
+        /* Main section title */
+        .section-heading h2 {
+            font-size: 30px;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        /* Decorative flower symbol */
+        .flower-symbol {
+            color: #B65D72;
+            font-size: 20px;
+        }
+
+        /* Display category cards in three equal columns */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Category card design */
+        .category-card {
+            background: white;
+            border: 1px solid #f1e8e5;
+            border-radius: 200px 200px 18px 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(80, 45, 45, 0.04);
+        }
+
+        /* Arched image container */
+        .category-image {
+            height: 360px;
+            overflow: hidden;
+            border-radius: 50% 50% 0 0 / 50% 50% 0 0;
+        }
+
+        /* Fit images without distortion */
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Category information */
+        .category-info {
+            padding: 18px;
+            text-align: right;
+        }
+
+        /* Category title */
+        .category-info h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        /* Category description */
+        .category-info p {
+            font-size: 12px;
+            color: #86716d;
+            line-height: 1.9;
+        }
+
+        /* Circular navigation button */
+        .arrow-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #B65D72;
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            margin-top: 10px;
+        }
+
+        /* Arrow button hover effect */
+        .arrow-btn:hover {
+            background: #9D4C60;
+        }
+
+        /* Responsive layout for small screens */
+        @media (max-width: 750px) {
+            .hero {
+                height: 300px;
+                background-position: 60% center;
+            }
+
+            .hero-content {
+                width: 55%;
+                margin-left: 3%;
+            }
+
+            .hero-logo {
+                font-size: 50px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            /* Display one card per row */
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-image {
+                height: 250px;
+            }
+        }
+
+        /* Footer styling */
+        footer {
+            text-align: center;
+            padding: 0 15px 20px;
+            color: #a89591;
+            font-size: 11px;
+        }
+
+        /* Top promotion bar */
+        .promo-bar {
+            display: flex;
+            align-items: center;
+            direction: ltr;
+            width: 100%;
+            height: 70px;
+            background-color: #fdf9f5;
+            padding: 0 25px;
+            overflow: hidden;
+            gap: 20px;
+        }
+
+        /* Circular shopping cart button */
+        .home-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border: 1px solid #e2c6c7;
+            border-radius: 50%;
+            background-color: #FDF9F5;
+            color: #925465;
+            font-size: 20px;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        /* Shopping cart hover effect */
+        .home-link:hover {
+            background-color: #ead7d7;
+        }
+
+        /* Promotion text container */
+        .promo-text {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* Moving discount message */
+        .promo-text span {
+            display: inline-block;
+            position: relative;
+            left: 100%;
+            color: #593d45;
+            font-size: 15px;
+            animation: moveText 22s linear infinite;
+        }
+
+        /* Move the promotion text from right to left */
+        @keyframes moveText {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(calc(-100% - 100vw));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Promotion bar and shopping cart -->
+    <div class="promo-bar">
+        <a class="home-link" href="cartt.html">🛒</a>
+
+        <div class="promo-text">
+            <span>🌸 ITdept10 خصم 10% على جميع الباقات | استخدمي كود  🌸</span>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- Main banner -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-logo">Flora</h1>
+                <p class="hero-subtitle">
+                    أجمل الورود لكل لحظة مميزة
+                </p>
+            </div>
+        </section>
+
+        <!-- Flower categories section -->
+        <section class="categories">
+
+            <!-- Section heading -->
+            <div class="section-heading">
+                <span class="eyebrow">تسوقي حسب التصنيف</span>
+                <h2>ورود لكل مناسبة</h2>
+                <span class="flower-symbol">&#10048;</span>
+            </div>
+
+            <!-- Category cards grid -->
+            <div class="category-grid">
+
+                <!-- Wholesale flowers category -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/bulk.jpg" alt="ورود بالجملة">
+                    </div>
+                    <div class="category-info">
+                        <h3>ورود بالجملة</h3>
+                        <p>
+                            ورود طازجة بكميات كبيرة
+                            لتزيين مناسباتك واحتفالاتك الخاصة.
+                        </p>
+                        <a href="products.html#wholesale" class="arrow-btn"
+                           aria-label="استكشفي الورود بالجملة">&larr;</a>
+                    </div>
+                </article>
+
+                <!-- Flower bouquets category -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/bouquet.jpg" alt="باقات الورود">
+                    </div>
+                    <div class="category-info">
+                        <h3>باقات الورود</h3>
+                        <p>
+                            باقات ورد أنيقة ومنسقة بعناية
+                            لتناسب جميع مناسباتك السعيدة.
+                        </p>
+                        <a href="products.html" class="arrow-btn"
+                           aria-label="استكشفي باقات الورود">&larr;</a>
+                    </div>
+                </article>
+
+                <!-- Flowers with gifts category -->
+                <article class="category-card">
+                    <div class="category-image">
+                        <img src="images/gifts.jpg" alt="ورود مع هدايا">
+                    </div>
+                    <div class="category-info">
+                        <h3>ورود مع هدايا</h3>
+                        <p>
+                            أجمل الورود مع هدايا مميزة
+                            لتجعلي لحظات أحبائك لا تُنسى.
+                        </p>
+                        <a href="products.html#gifts" class="arrow-btn"
+                           aria-label="استكشفي الورود مع الهدايا">&larr;</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Copyright and team credits -->
+            <footer>
+                <br>
+                © 2026 فلورا. جميع الحقوق محفوظة.
+                <br>
+                ❣ Made with LoVe by Floar Team ❣
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- External JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
