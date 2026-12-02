@@ -187,8 +187,9 @@ function checkout() {
     saveCart();
     // Send the order total to the PHP page after 3 seconds.
     setTimeout(function() {
-        window.location.href = "php/orders.php?total=" + total;
-    }, 3000);
+alert("Your order has been completed successfully!");
+    }, 
+               3000);
 }
 // Initialize Cart
 showCart();
